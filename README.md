@@ -29,12 +29,13 @@ A sky-watching system has two jobs: recognise the things it was trained on, and 
 
 | Step | Notebook | What it tests |
 |---|---|---|
-| 1 | `notebooks/airspace_week1_baseline.ipynb` | YOLO11s on AOD4 alone (mAP50 0.968, mAP50-95 0.680) |
-| 2 | `notebooks/airspace_mbaod_cross_dataset.ipynb` | Train on MBAOD, test on MBAOD and on AOD4 (the generalization gap) |
-| 3 | `notebooks/airspace_combined_model.ipynb` | One model trained on both datasets (the main model) |
-| 4 | `notebooks/airspace_unknown_flag.ipynb` | YOLO-World UNKNOWN flag: false-flag rate vs. catch rate |
-| 5 | `notebooks/airspace_tracking.ipynb` | Detector vs. ByteTrack vs. BoT-SORT on Anti-UAV300 video |
-| 6 | `notebooks/airspace_demo_video.ipynb` | Builds the demo video and GIF |
+| 1 | `airspace_week1_baseline.ipynb` | YOLO11s on AOD4 alone (mAP50 0.968, mAP50-95 0.680) |
+| 2 | `airspace_mbaod_cross_dataset.ipynb` | Train on MBAOD, test on MBAOD and on AOD4 (the generalization gap) |
+| 3 | `airspace_combined_model.ipynb` | One model trained on both datasets (the main model) |
+| 4 | `airspace_unknown_flag.ipynb` | YOLO-World UNKNOWN flag: false-flag rate vs. catch rate |
+| 5 | `airspace_tracking.ipynb` | Detector vs. ByteTrack vs. BoT-SORT on Anti-UAV300 video |
+| 6 | `airspace_demo_video.ipynb` | Builds the demo video and GIF |
+| 7 | `airspace_retrain_1280.ipynb` | Fine-tunes the main model at 1280 px and compares it with 640 px, including on small drones |
 
 All notebooks ran on Kaggle (GPU T4 x2). To rerun them, add your own Roboflow API key as a Kaggle secret named `ROBOFLOW_API_KEY`; no key is stored in this repo.
 
@@ -49,7 +50,7 @@ All notebooks ran on Kaggle (GPU T4 x2). To rerun them, add your own Roboflow AP
 
 - About 1 in 6 never-seen objects is still given a wrong known label (balloons are most often called "parachute" or "kite").
 - Track IDs fragment on fast camera pans; a re-identification step or a drone-specific motion model would help.
-- Small, far-away drones are the weakest case. Training at 1280 px is the next experiment.
+- Higher resolution did not help. Fine-tuning the main model at 1280 px changed small-drone AP50-95 only from 0.575 to 0.586, lowered small-drone recall (0.957 to 0.924) and lowered overall mAP50-95 (0.669 to 0.639 on AOD4), at about 4x the compute. The 640 px model stays the main model.
 - Datasets planned but not yet used: DUT Anti-UAV, Drone-vs-Bird.
 
 ## Data and credits
